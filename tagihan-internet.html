@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Tagihan Internet Bulanan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: #f5f5f5; padding: 20px; line-height: 1.8; }
+        .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 25px 30px; border: 1px solid #ddd; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        
+        /* Header */
+        .header { margin-bottom: 20px; padding-bottom: 15px; }
+        h1 { font-size: 20px; color: #000; }
+        
+        /* Form */
+        .form-group { display: flex; align-items: center; margin-bottom: 10px; }
+        .form-group label { width: 150px; font-size: 14px; }
+        .form-group input, .form-group select { flex: 1; padding: 8px 10px; font-size: 14px; font-family: inherit; border: 1px solid #999; }
+        
+        /* Button */
+        .btn-container { text-align: right; margin: 15px 0; }
+        #btn-hitung { padding: 8px 20px; font-size: 14px; font-family: inherit; background: #f0f0f0; border: 1px solid #999; cursor: pointer; }
+        #btn-hitung:hover { background: #e0e0e0; }
+        
+        /* Result */
+        #hasil { margin-top: 15px; padding-top: 15px; display: none; }
+        #hasil p { font-size: 14px; margin-bottom: 5px; }
+        #hasil p:nth-child(1) { margin: 0; padding: 0; line-height: 1.2; }
+        #hasil p:nth-child(2) { margin: 0 0 10px 0; padding: 0; line-height: 1.2; }
+        #hasil p:nth-child(3), #hasil p:nth-child(4), #hasil p:nth-child(5), #hasil p:nth-child(6) { margin: 0; padding: 0; line-height: 1.2; }
+        #hasil .total { color: #000; font-size: 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Hitung Tagihan Internet Bulanan</h1>
+        </div>
+
+        <!-- Form Input -->
+        <div class="form-group">
+            <label for="idPelanggan">ID Pelanggan:</label>
+            <input type="text" id="idPelanggan" placeholder="Masukkan ID">
+        </div>
+        <div class="form-group">
+            <label for="namaPelanggan">Nama Pelanggan:</label>
+            <input type="text" id="namaPelanggan" placeholder="Masukkan Nama">
+        </div>
+        <div class="form-group">
+            <label for="pemakaian">Pemakaian Kuota (GB):</label>
+            <input type="number" id="pemakaian" min="0" placeholder="0">
+        </div>
+
+        <!-- Button -->
+        <div class="btn-container">
+            <button id="btn-hitung" onclick="hitungTagihan()">Hitung Tagihan</button>
+        </div>
+
+        <!-- Result -->
+        <div id="hasil">
+            <p><b>ID Pelanggan:</b> <span id="outId"></span></p>
+            <p><b>Nama Pelanggan:</b> <span id="outNama"></span></p>
+            <p>Pemakaian Kuota: <span id="outKuota"></span> GB</p>
+            <p>Tarif per GB: Rp <span id="outTarif"></span></p>
+            <p>Total sebelum biaya router: Rp <span id="outSubtotal"></span></p>
+            <p>Biaya router: Rp <span id="outRouter"></span></p>
+            <p class="total">Total Tagihan Akhir: Rp <span id="outTotal"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function hitungTagihan() {
+            // Ambil nilai input
+            var idPelanggan = document.getElementById('idPelanggan').value;
+            var namaPelanggan = document.getElementById('namaPelanggan').value;
+            var pemakaian = parseFloat(document.getElementById('pemakaian').value) || 0;
+            
+            // Validasi input
+            if (idPelanggan === '' || namaPelanggan === '' || pemakaian <= 0) {
+                alert('Mohon lengkapi semua data dengan benar!');
+                return;
+            }
+            
+            // Tentukan tarif per GB berdasarkan pemakaian
+            var tarifPerGB;
+            if (pemakaian > 200) {
+                tarifPerGB = 12000;
+            } else if (pemakaian >= 100 && pemakaian <= 200) {
+                tarifPerGB = 10000;
+            } else {
+                tarifPerGB = 8000;
+            }
+            
+            // Hitung biaya
+            var biayaRouter = 20000;
+            var subtotal = pemakaian * tarifPerGB;
+            var totalTagihan = subtotal + biayaRouter;
+            
+            // Tampilkan hasil
+            document.getElementById('outId').textContent = idPelanggan;
+            document.getElementById('outNama').textContent = namaPelanggan;
+            document.getElementById('outKuota').textContent = pemakaian;
+            document.getElementById('outTarif').textContent = tarifPerGB.toLocaleString('id-ID');
+            document.getElementById('outSubtotal').textContent = subtotal.toLocaleString('id-ID');
+            document.getElementById('outRouter').textContent = biayaRouter.toLocaleString('id-ID');
+            document.getElementById('outTotal').textContent = totalTagihan.toLocaleString('id-ID');
+            
+            // Tampilkan div hasil
+            document.getElementById('hasil').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
